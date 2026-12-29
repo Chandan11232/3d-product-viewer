@@ -1,14 +1,37 @@
-import { BACKGROUND_PRESETS, ENVIRONMENTS } from '../../constants.js';
+import { BACKGROUND_PRESETS, ENVIRONMENTS, VIBE_PRESETS } from '../../constants.js';
 import { ColorField } from '../ui/ColorField.jsx';
 import { Section } from '../ui/Section.jsx';
 import { Toggle } from '../ui/Toggle.jsx';
 
-export function SceneSection({ settings, onChange }) {
+export function SceneSection({ settings, onChange, onApplyVibe }) {
   const hasEnvironment = settings.environment !== 'none';
   const envBackground = settings.showEnvironmentBackground && hasEnvironment;
 
   return (
-    <Section title="Scene & display" icon="eye">
+    <Section title="Scene & vibes" icon="eye">
+      <div className="field">
+        <span className="field__label">Quick stage vibes</span>
+        <div className="vibe-grid">
+          {VIBE_PRESETS.map((vibe) => {
+            const active =
+              settings.backgroundColor === vibe.backgroundColor &&
+              settings.wireframe === vibe.wireframe &&
+              settings.environment === vibe.environment;
+            return (
+              <button
+                key={vibe.id}
+                type="button"
+                className={`vibe-chip ${active ? 'is-active' : ''}`}
+                onClick={() => onApplyVibe(vibe)}
+              >
+                <span className="vibe-chip__emoji" aria-hidden="true">{vibe.emoji}</span>
+                <span>{vibe.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <ColorField
         label="Background color"
         value={settings.backgroundColor}

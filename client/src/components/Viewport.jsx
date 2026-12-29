@@ -1,13 +1,25 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
+import { CAMERA_PRESETS } from '../constants.js';
 import { ViewerEngine } from '../three/ViewerEngine.js';
 import { Icon } from './ui/Icon.jsx';
 
 /**
  * Hosts the WebGL canvas. Creates the ViewerEngine on mount, disposes it on unmount,
- * and renders overlays (loading, drop target, toolbar, control hints).
+ * and renders overlays (loading, drop target, camera pills, toolbar, control hints).
  */
 export const Viewport = forwardRef(function Viewport(
-  { onEngineChange, onPlaceHotspot, onHotspotSelect, onFileDrop, loading, placing, onResetCamera, onScreenshot, onFullscreen },
+  {
+    onEngineChange,
+    onPlaceHotspot,
+    onHotspotSelect,
+    onFileDrop,
+    loading,
+    placing,
+    onResetCamera,
+    onCameraPreset,
+    onScreenshot,
+    onFullscreen,
+  },
   ref,
 ) {
   const containerRef = useRef(null);
@@ -15,6 +27,7 @@ export const Viewport = forwardRef(function Viewport(
   callbacks.current = { onPlaceHotspot, onHotspotSelect };
   const [webglError, setWebglError] = useState(null);
   const [dragging, setDragging] = useState(false);
+  const [activeCam, setActiveCam] = useState('iso');
 
   useEffect(() => {
     let engine;
@@ -75,18 +88,26 @@ export const Viewport = forwardRef(function Viewport(
 
       {dragging && (
         <div className="viewport__overlay viewport__overlay--drop">
-          <Icon name="upload" size={32} />
-          <p>Drop a .glb / .gltf file to load it</p>
+          <Icon name="upload" size={34} />
+          <p>Drop your .glb / .gltf right here!</p>
         </div>
       )}
 
-      {placing && <div className="viewport__banner">Click on the model to place a hotspot · Esc to cancel</div>}
+      {placing && <div className="viewport__banner">Click anywhere on the 3D model to pin a hotspot · Esc to cancel</div>}
 
       <div className="viewport__toolbar" role="toolbar" aria-label="Viewport tools">
-        <button type="button" className="icon-btn" onClick={onResetCamera} title="Reset view (R)">
+        <button
+          type="button"
+          className="icon-btn"
+          onClick={() => {
+            setActiveCam('iso');
+            onResetCamera();
+          }}
+          title="Reset view (R)"
+        >
           <Icon name="home" />
         </button>
-        <button type="button" className="icon-btn" onClick={onScreenshot} title="Download screenshot (S)">
+        <button type="button" className="icon-btn" onClick={onScreenshot} title="Download snapshot (S)">
           <Icon name="camera" />
         </button>
         <button type="button" className="icon-btn" onClick={onFullscreen} title="Fullscreen (F)">
@@ -94,10 +115,28 @@ export const Viewport = forwardRef(function Viewport(
         </button>
       </div>
 
-      <div className="viewport__hint">
-        <span><b>Rotate</b> left-drag</span>
-        <span><b>Zoom</b> scroll / pinch</span>
-        <span><b>Pan</b> right-drag / two fingers</span>
+      <div className="viewport__dock">
+        <div className="cam-pills" role="group" aria-label="Quick camera angles">
+          {CAMERA_PRESETS.map((cam) => (
+            <button
+              key={cam.id}
+              type="button"
+              className={`cam-pill ${activeCam === cam.id ? 'is-active' : ''}`}
+              onClick={() => {
+                setActiveCam(cam.id);
+                onCameraPreset(cam.id);
+              }}
+            >
+              {cam.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="viewport__hint">
+          <span><b>Orbit</b> drag</span>
+          <span><b>Zoom</b> scroll</span>
+          <span><b>Pan</b> right-drag</span>
+        </div>
       </div>
     </section>
   );

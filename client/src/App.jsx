@@ -8,7 +8,7 @@ import { ModelSection } from './components/panel/ModelSection.jsx';
 import { SceneSection } from './components/panel/SceneSection.jsx';
 import { Toasts } from './components/ui/Toasts.jsx';
 import { Viewport } from './components/Viewport.jsx';
-import { ACCEPTED_EXTENSIONS, DEFAULT_SETTINGS, MAX_UPLOAD_MB, SAMPLE_MODEL } from './constants.js';
+import { ACCEPTED_EXTENSIONS, DEFAULT_SETTINGS, MAX_UPLOAD_MB, SAMPLE_MODEL, VIBE_PRESETS } from './constants.js';
 import { useApiHealth } from './hooks/useApiHealth.js';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts.js';
 import { useSavedConfigs } from './hooks/useSavedConfigs.js';
@@ -288,9 +288,30 @@ export default function App() {
     escape: () => setPlacing(false),
   });
 
+  const vibeIndex = useRef(0);
+
+  const applyVibe = useCallback(
+    (vibe) => {
+      updateSettings({
+        backgroundColor: vibe.backgroundColor,
+        wireframe: vibe.wireframe,
+        environment: vibe.environment,
+        showEnvironmentBackground: vibe.showEnvironmentBackground,
+        autoRotate: vibe.autoRotate,
+      });
+      notify(`${vibe.emoji} Switched to ${vibe.label}!`, 'info');
+    },
+    [notify, updateSettings],
+  );
+
+  const handleSurprise = useCallback(() => {
+    vibeIndex.current = (vibeIndex.current + 1) % VIBE_PRESETS.length;
+    applyVibe(VIBE_PRESETS[vibeIndex.current]);
+  }, [applyVibe]);
+
   return (
     <div className="app">
-      <Header apiStatus={apiStatus} />
+      <Header apiStatus={apiStatus} onSurprise={handleSurprise} />
       <main className="layout">
         <aside className="panel" aria-label="Viewer controls">
           <ModelSection
@@ -300,7 +321,7 @@ export default function App() {
             onFile={handleModelFile}
             onLoadSample={loadSample}
           />
-          <SceneSection settings={settings} onChange={updateSettings} />
+          <SceneSection settings={settings} onChange={updateSettings} onApplyVibe={applyVibe} />
           <MaterialSection
             material={settings.material}
             textureName={textureName}
@@ -335,6 +356,7 @@ export default function App() {
           loading={loading}
           placing={placing}
           onResetCamera={() => engine?.resetCamera()}
+          onCameraPreset={(preset) => engine?.setCameraPreset(preset)}
           onScreenshot={takeScreenshot}
           onFullscreen={toggleFullscreen}
         />

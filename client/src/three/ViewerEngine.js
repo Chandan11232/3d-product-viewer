@@ -265,6 +265,24 @@ export class ViewerEngine {
     this.controls.reset();
   }
 
+  /** Snaps the camera to a preset angle around the normalized model. */
+  setCameraPreset(preset) {
+    const directions = {
+      iso: [0.9, 0.45, 1.2],
+      front: [0, 0.12, 1.5],
+      side: [1.5, 0.12, 0],
+      top: [0.01, 1.5, 0.25],
+    };
+    const dir = directions[preset];
+    if (!dir) return;
+    const radius = (TARGET_SIZE * Math.sqrt(3)) / 2;
+    const fov = THREE.MathUtils.degToRad(this.camera.fov);
+    const distance = (radius / Math.sin(fov / 2)) * 0.85;
+    this.camera.position.fromArray(dir).normalize().multiplyScalar(distance);
+    this.controls.target.set(0, 0, 0);
+    this.controls.update();
+  }
+
   getCameraState() {
     const round = (v) => v.toArray().map((n) => Number(n.toFixed(4)));
     return { position: round(this.camera.position), target: round(this.controls.target) };
