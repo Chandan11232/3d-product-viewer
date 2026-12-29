@@ -15,8 +15,8 @@ export function Header({ apiStatus, onSurprise }) {
           <img src="/favicon.svg" alt="" width="24" height="24" />
         </div>
         <div>
-          <h1>3D Toybox Studio</h1>
-          <p>Interactive MERN + Three.js Product Playground</p>
+          <h1>3D Product Studio</h1>
+          <p>Interactive 3D Commerce &amp; Interior Visualizer</p>
         </div>
       </div>
 

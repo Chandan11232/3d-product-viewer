@@ -17,7 +17,7 @@ export const BACKGROUND_PRESETS = ['#fef6e4', '#e0f2fe', '#fce7f3', '#dcfce7', '
 export const VIBE_PRESETS = [
   {
     id: 'sunny',
-    label: 'Sunny Studio',
+    label: 'Sunny Showroom',
     emoji: '☀️',
     backgroundColor: '#fef6e4',
     wireframe: false,
@@ -37,7 +37,7 @@ export const VIBE_PRESETS = [
   },
   {
     id: 'blueprint',
-    label: 'Blueprint',
+    label: 'Blueprint CAD',
     emoji: '📐',
     backgroundColor: '#0f2350',
     wireframe: true,
@@ -46,22 +46,22 @@ export const VIBE_PRESETS = [
     autoRotate: true,
   },
   {
-    id: 'bubblegum',
-    label: 'Pop Studio',
-    emoji: '🍬',
-    backgroundColor: '#fce7f3',
+    id: 'gallery',
+    label: 'Soft Gallery',
+    emoji: '🖼️',
+    backgroundColor: '#e0f2fe',
     wireframe: false,
-    environment: 'room',
+    environment: 'esplanade',
     showEnvironmentBackground: false,
     autoRotate: false,
   },
 ];
 
 export const MATERIAL_FINISHES = [
-  { id: 'gold', label: 'Brushed Gold', swatch: '#f5b942', color: '#e6b85c', metalness: 0.9, roughness: 0.25 },
-  { id: 'chrome', label: 'Chrome', swatch: '#cbd5e1', color: '#e2e8f0', metalness: 1.0, roughness: 0.08 },
-  { id: 'clay', label: 'Soft Clay', swatch: '#ff8a65', color: '#ff8a65', metalness: 0.0, roughness: 0.85 },
-  { id: 'mint', label: 'Candy Mint', swatch: '#34d399', color: '#34d399', metalness: 0.15, roughness: 0.2 },
+  { id: 'terracotta', label: 'Terracotta Fabric', swatch: '#d96b43', color: '#d96b43', metalness: 0.0, roughness: 0.88 },
+  { id: 'oak', label: 'Warm Oak', swatch: '#b68656', color: '#b68656', metalness: 0.05, roughness: 0.65 },
+  { id: 'brass', label: 'Brushed Brass', swatch: '#d4af37', color: '#d4af37', metalness: 0.9, roughness: 0.25 },
+  { id: 'charcoal', label: 'Matte Charcoal', swatch: '#2b2d35', color: '#2b2d35', metalness: 0.1, roughness: 0.78 },
 ];
 
 export const CAMERA_PRESETS = [
