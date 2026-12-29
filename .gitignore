@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+client/dist/
+
+# Environment files
+.env
+server/.env
+client/.env
+*.local
+
+# Uploaded 3D models (local storage driver)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log

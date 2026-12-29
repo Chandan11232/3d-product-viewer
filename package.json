@@ -1,0 +1,17 @@
+{
+  "name": "3d-product-viewer",
+  "version": "1.0.0",
+  "description": "Full-stack 3D Product Viewer built with MERN (MongoDB, Express, React, Node.js) and Three.js",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}
